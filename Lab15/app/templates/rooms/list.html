@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Номера{% endblock %}
+{% block content %}
+<h1>Каталог номеров</h1>
+<form method="get" class="filters">
+<input name="search" placeholder="Поиск по номеру" value="{{ args.get('search', '') }}">
+<select name="room_type">
+<option value="">Все типы</option>
+{% for t in room_types %}
+<option value="{{ t }}" {% if args.get('room_type') == t %}selected{% endif %}>{{ room_type_labels.get(t, t) }}</option>
+{% endfor %}
+</select>
+<input name="capacity" type="number" min="1" placeholder="Мест от" value="{{ args.get('capacity', '') }}">
+<select name="sort">
+<option value="">Сортировка</option>
+<option value="number_asc" {% if args.get('sort') == 'number_asc' %}selected{% endif %}>По номеру</option>
+<option value="price_asc" {% if args.get('sort') == 'price_asc' %}selected{% endif %}>Цена ↑</option>
+<option value="price_desc" {% if args.get('sort') == 'price_desc' %}selected{% endif %}>Цена ↓</option>
+<option value="capacity_desc" {% if args.get('sort') == 'capacity_desc' %}selected{% endif %}>Вместимость ↓</option>
+</select>
+<button type="submit">Применить</button>
+<a href="{{ url_for('web.rooms_list') }}">Сброс</a>
+</form>
+<p><a class="button" href="{{ url_for('web.rooms_create') }}">Добавить номер</a></p>
+{% if rooms %}
+<table>
+<tr><th>Номер</th><th>Тип</th><th>Этаж</th><th>Мест</th><th>Цена/ночь</th><th>Доступен</th><th>Действия</th></tr>
+{% for room in rooms %}
+<tr>
+<td><a href="{{ url_for('web.rooms_detail', room_id=room.id) }}">{{ room.number }}</a></td>
+<td>{{ room_type_labels.get(room.room_type, room.room_type) }}</td>
+<td>{{ room.floor }}</td>
+<td>{{ room.capacity }}</td>
+<td>{{ room.price_per_night }} ₽</td>
+<td>{{ "Да" if room.is_active else "Нет" }}</td>
+<td class="row-actions">
+<a href="{{ url_for('web.rooms_edit', room_id=room.id) }}">Изменить</a>
+<form method="post" action="{{ url_for('web.rooms_delete', room_id=room.id) }}" data-confirm="Удалить номер?">
+<button type="submit" class="danger">Удалить</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>Номера не найдены.</p>
+{% endif %}
+{% endblock %}

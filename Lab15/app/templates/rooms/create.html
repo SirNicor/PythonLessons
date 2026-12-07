@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Новый номер{% endblock %}
+{% block content %}
+<h1>Новый номер</h1>
+<form method="post" class="stacked" action="{{ url_for('web.rooms_create') }}">
+{% include "rooms/_form.html" %}
+<button type="submit">Создать</button>
+</form>
+<p><a href="{{ url_for('web.rooms_list') }}">К списку номеров</a></p>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ guest.full_name }} — редактирование{% endblock %}
+{% block content %}
+<h1>Редактирование гостя</h1>
+<form method="post" class="stacked" action="{{ url_for('web.guests_edit', guest_id=guest.id) }}">
+{% include "guests/_form.html" %}
+<button type="submit">Сохранить</button>
+</form>
+<p><a href="{{ url_for('web.guests_detail', guest_id=guest.id) }}">К карточке гостя</a></p>
+{% endblock %}

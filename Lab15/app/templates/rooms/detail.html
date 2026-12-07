@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Номер {{ room.number }}{% endblock %}
+{% block content %}
+<h1>Номер {{ room.number }}</h1>
+<dl class="details">
+<dt>Тип</dt><dd>{{ room_type_labels.get(room.room_type, room.room_type) }}</dd>
+<dt>Этаж</dt><dd>{{ room.floor }}</dd>
+<dt>Вместимость</dt><dd>{{ room.capacity }}</dd>
+<dt>Цена за ночь</dt><dd>{{ room.price_per_night }} ₽</dd>
+<dt>Доступен</dt><dd>{{ "Да" if room.is_active else "Нет" }}</dd>
+</dl>
+<div class="actions">
+<a class="button" href="{{ url_for('web.rooms_edit', room_id=room.id) }}">Редактировать</a>
+<a class="button" href="{{ url_for('web.bookings_create', room_id=room.id) }}">Забронировать</a>
+<form method="post" action="{{ url_for('web.rooms_delete', room_id=room.id) }}" data-confirm="Удалить номер?">
+<button type="submit" class="danger">Удалить</button>
+</form>
+</div>
+<h2>Бронирования номера</h2>
+{% if room.bookings %}
+<table>
+<tr><th>ID</th><th>Гость</th><th>Заезд</th><th>Выезд</th><th>Статус</th><th>Сумма</th></tr>
+{% for b in room.bookings %}
+<tr>
+<td><a href="{{ url_for('web.bookings_detail', booking_id=b.id) }}">{{ b.id }}</a></td>
+<td><a href="{{ url_for('web.guests_detail', guest_id=b.guest_id) }}">{{ b.guest.full_name }}</a></td>
+<td>{{ b.check_in }}</td>
+<td>{{ b.check_out }}</td>
+<td>{{ status_labels.get(b.status, b.status) }}</td>
+<td>{{ b.total_price }} ₽</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>Бронирований нет.</p>
+{% endif %}
+<p><a href="{{ url_for('web.rooms_list') }}">К списку номеров</a></p>
+{% endblock %}

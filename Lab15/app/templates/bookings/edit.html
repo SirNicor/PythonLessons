@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Бронирование {{ booking.id }} — редактирование{% endblock %}
+{% block content %}
+<h1>Редактирование бронирования №{{ booking.id }}</h1>
+<form method="post" class="stacked" action="{{ url_for('web.bookings_edit', booking_id=booking.id) }}">
+{% include "bookings/_form.html" %}
+<button type="submit">Сохранить</button>
+</form>
+<p><a href="{{ url_for('web.bookings_detail', booking_id=booking.id) }}">К карточке бронирования</a></p>
+{% endblock %}

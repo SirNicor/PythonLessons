@@ -1,0 +1,37 @@
+{% if booking %}
+<p>Номер: <a href="{{ url_for('web.rooms_detail', room_id=booking.room_id) }}">{{ booking.room.number }}</a></p>
+<p>Гость: <a href="{{ url_for('web.guests_detail', guest_id=booking.guest_id) }}">{{ booking.guest.full_name }}</a></p>
+{% else %}
+<label>Номер
+<select name="room_id" required>
+<option value="">Выберите номер</option>
+{% for r in rooms %}
+<option value="{{ r.id }}" {% if form.get('room_id', '')|string == r.id|string %}selected{% endif %}>{{ r.number }} — {{ room_type_labels.get(r.room_type, r.room_type) }}, {{ r.price_per_night }} ₽/ночь</option>
+{% endfor %}
+</select>
+</label>
+<label>Гость
+<select name="guest_id" required>
+<option value="">Выберите гостя</option>
+{% for g in guests %}
+<option value="{{ g.id }}" {% if form.get('guest_id', '')|string == g.id|string %}selected{% endif %}>{{ g.full_name }}</option>
+{% endfor %}
+</select>
+</label>
+{% endif %}
+<label>Дата заезда
+<input name="check_in" type="date" value="{{ form.get('check_in', '') }}" required>
+</label>
+<label>Дата выезда
+<input name="check_out" type="date" value="{{ form.get('check_out', '') }}" required>
+</label>
+<label>Количество гостей
+<input name="guests_count" type="number" min="1" value="{{ form.get('guests_count', 1) }}" required>
+</label>
+<label>Статус
+<select name="status">
+{% for s in statuses %}
+<option value="{{ s }}" {% if form.get('status', 'booked') == s %}selected{% endif %}>{{ status_labels.get(s, s) }}</option>
+{% endfor %}
+</select>
+</label>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Бронирование {{ booking.id }}{% endblock %}
+{% block content %}
+<h1>Бронирование №{{ booking.id }}</h1>
+<dl class="details">
+<dt>Номер</dt><dd><a href="{{ url_for('web.rooms_detail', room_id=booking.room_id) }}">{{ booking.room.number }}</a></dd>
+<dt>Гость</dt><dd><a href="{{ url_for('web.guests_detail', guest_id=booking.guest_id) }}">{{ booking.guest.full_name }}</a></dd>
+<dt>Заезд</dt><dd>{{ booking.check_in }}</dd>
+<dt>Выезд</dt><dd>{{ booking.check_out }}</dd>
+<dt>Ночей</dt><dd>{{ (booking.check_out - booking.check_in).days }}</dd>
+<dt>Гостей</dt><dd>{{ booking.guests_count }}</dd>
+<dt>Статус</dt><dd>{{ status_labels.get(booking.status, booking.status) }}</dd>
+<dt>Сумма</dt><dd>{{ booking.total_price }} ₽</dd>
+</dl>
+<div class="actions">
+<a class="button" href="{{ url_for('web.bookings_edit', booking_id=booking.id) }}">Редактировать</a>
+<form method="post" action="{{ url_for('web.bookings_delete', booking_id=booking.id) }}" data-confirm="Удалить бронирование?">
+<button type="submit" class="danger">Удалить</button>
+</form>
+</div>
+<p><a href="{{ url_for('web.bookings_list') }}">К списку бронирований</a></p>
+{% endblock %}

@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; color: #1f2933; }
+header { background: #1f2933; }
+nav { max-width: 1100px; margin: 0 auto; display: flex; gap: 18px; padding: 14px 16px; }
+nav a { color: #e4e7eb; text-decoration: none; font-weight: 600; }
+nav a:hover { color: #ffffff; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+footer { max-width: 1100px; margin: 40px auto; padding: 0 16px; color: #7b8794; font-size: 14px; }
+h1 { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; background: #ffffff; margin: 16px 0; }
+th, td { border: 1px solid #cbd2d9; padding: 8px 10px; text-align: left; }
+th { background: #e4e7eb; }
+a { color: #0b69a3; }
+.cards { display: flex; gap: 16px; margin: 20px 0; }
+.card { flex: 1; background: #ffffff; border: 1px solid #cbd2d9; border-radius: 8px; padding: 20px; text-decoration: none; color: #1f2933; text-align: center; }
+.card .num { display: block; font-size: 34px; font-weight: 700; }
+.actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+.button, button { display: inline-block; background: #0b69a3; color: #ffffff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 14px; cursor: pointer; text-decoration: none; }
+button.danger { background: #b42318; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: #ffffff; border: 1px solid #cbd2d9; padding: 12px; border-radius: 8px; }
+input, select { padding: 7px 9px; border: 1px solid #9aa5b1; border-radius: 6px; font-size: 14px; }
+form.stacked { display: grid; gap: 12px; max-width: 460px; background: #ffffff; border: 1px solid #cbd2d9; padding: 20px; border-radius: 8px; }
+form.stacked label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+form.stacked label.checkbox { display: flex; align-items: center; gap: 8px; }
+.details { display: grid; grid-template-columns: 200px 1fr; gap: 6px 16px; background: #ffffff; border: 1px solid #cbd2d9; padding: 16px; border-radius: 8px; max-width: 560px; }
+.details dt { font-weight: 600; }
+.details dd { margin: 0; }
+.flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 10px; }
+.flash.success { background: #d1fadf; color: #054f31; }
+.flash.error { background: #fee4e2; color: #912018; }
+.row-actions { display: flex; gap: 10px; align-items: center; }
+.row-actions form { margin: 0; }

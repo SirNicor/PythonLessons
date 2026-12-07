@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Гости{% endblock %}
+{% block content %}
+<h1>Гости</h1>
+<form method="get" class="filters">
+<input name="search" placeholder="Поиск по имени или email" value="{{ args.get('search', '') }}">
+<select name="sort">
+<option value="">Сортировка</option>
+<option value="name_asc" {% if args.get('sort') == 'name_asc' %}selected{% endif %}>Имя А→Я</option>
+<option value="name_desc" {% if args.get('sort') == 'name_desc' %}selected{% endif %}>Имя Я→А</option>
+</select>
+<button type="submit">Применить</button>
+<a href="{{ url_for('web.guests_list') }}">Сброс</a>
+</form>
+<p><a class="button" href="{{ url_for('web.guests_create') }}">Добавить гостя</a></p>
+{% if guests %}
+<table>
+<tr><th>ID</th><th>Имя</th><th>Email</th><th>Телефон</th><th>Действия</th></tr>
+{% for guest in guests %}
+<tr>
+<td>{{ guest.id }}</td>
+<td><a href="{{ url_for('web.guests_detail', guest_id=guest.id) }}">{{ guest.full_name }}</a></td>
+<td>{{ guest.email }}</td>
+<td>{{ guest.phone }}</td>
+<td class="row-actions">
+<a href="{{ url_for('web.guests_edit', guest_id=guest.id) }}">Изменить</a>
+<form method="post" action="{{ url_for('web.guests_delete', guest_id=guest.id) }}" data-confirm="Удалить гостя?">
+<button type="submit" class="danger">Удалить</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>Гости не найдены.</p>
+{% endif %}
+{% endblock %}

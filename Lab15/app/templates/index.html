@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1>Система управления отелем</h1>
+<div class="cards">
+<a class="card" href="{{ url_for('web.rooms_list') }}"><span class="num">{{ rooms_count }}</span>Номеров</a>
+<a class="card" href="{{ url_for('web.guests_list') }}"><span class="num">{{ guests_count }}</span>Гостей</a>
+<a class="card" href="{{ url_for('web.bookings_list') }}"><span class="num">{{ bookings_count }}</span>Бронирований</a>
+</div>
+<div class="actions">
+<a class="button" href="{{ url_for('web.rooms_create') }}">Добавить номер</a>
+<a class="button" href="{{ url_for('web.guests_create') }}">Добавить гостя</a>
+<a class="button" href="{{ url_for('web.bookings_create') }}">Новое бронирование</a>
+</div>
+<h2>Последние бронирования</h2>
+{% if recent_bookings %}
+<table>
+<tr><th>ID</th><th>Номер</th><th>Гость</th><th>Заезд</th><th>Выезд</th><th>Статус</th><th>Сумма</th></tr>
+{% for b in recent_bookings %}
+<tr>
+<td><a href="{{ url_for('web.bookings_detail', booking_id=b.id) }}">{{ b.id }}</a></td>
+<td><a href="{{ url_for('web.rooms_detail', room_id=b.room_id) }}">{{ b.room.number }}</a></td>
+<td><a href="{{ url_for('web.guests_detail', guest_id=b.guest_id) }}">{{ b.guest.full_name }}</a></td>
+<td>{{ b.check_in }}</td>
+<td>{{ b.check_out }}</td>
+<td>{{ status_labels.get(b.status, b.status) }}</td>
+<td>{{ b.total_price }} ₽</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>Бронирований пока нет.</p>
+{% endif %}
+{% endblock %}

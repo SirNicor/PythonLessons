@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Номер {{ room.number }} — редактирование{% endblock %}
+{% block content %}
+<h1>Редактирование номера {{ room.number }}</h1>
+<form method="post" class="stacked" action="{{ url_for('web.rooms_edit', room_id=room.id) }}">
+{% include "rooms/_form.html" %}
+<button type="submit">Сохранить</button>
+</form>
+<p><a href="{{ url_for('web.rooms_detail', room_id=room.id) }}">К карточке номера</a></p>
+{% endblock %}

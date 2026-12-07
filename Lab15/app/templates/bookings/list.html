@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Бронирования{% endblock %}
+{% block content %}
+<h1>Бронирования</h1>
+<form method="get" class="filters">
+<select name="status">
+<option value="">Все статусы</option>
+{% for s in statuses %}
+<option value="{{ s }}" {% if args.get('status') == s %}selected{% endif %}>{{ status_labels.get(s, s) }}</option>
+{% endfor %}
+</select>
+<select name="room_id">
+<option value="">Все номера</option>
+{% for r in rooms %}
+<option value="{{ r.id }}" {% if args.get('room_id', '')|string == r.id|string %}selected{% endif %}>{{ r.number }}</option>
+{% endfor %}
+</select>
+<select name="sort">
+<option value="">Сортировка</option>
+<option value="check_in_asc" {% if args.get('sort') == 'check_in_asc' %}selected{% endif %}>Заезд ↑</option>
+<option value="check_in_desc" {% if args.get('sort') == 'check_in_desc' %}selected{% endif %}>Заезд ↓</option>
+<option value="price_desc" {% if args.get('sort') == 'price_desc' %}selected{% endif %}>Сумма ↓</option>
+</select>
+<button type="submit">Применить</button>
+<a href="{{ url_for('web.bookings_list') }}">Сброс</a>
+</form>
+<p><a class="button" href="{{ url_for('web.bookings_create') }}">Новое бронирование</a></p>
+{% if bookings %}
+<table>
+<tr><th>ID</th><th>Номер</th><th>Гость</th><th>Заезд</th><th>Выезд</th><th>Гостей</th><th>Статус</th><th>Сумма</th><th>Действия</th></tr>
+{% for b in bookings %}
+<tr>
+<td><a href="{{ url_for('web.bookings_detail', booking_id=b.id) }}">{{ b.id }}</a></td>
+<td><a href="{{ url_for('web.rooms_detail', room_id=b.room_id) }}">{{ b.room.number }}</a></td>
+<td><a href="{{ url_for('web.guests_detail', guest_id=b.guest_id) }}">{{ b.guest.full_name }}</a></td>
+<td>{{ b.check_in }}</td>
+<td>{{ b.check_out }}</td>
+<td>{{ b.guests_count }}</td>
+<td>{{ status_labels.get(b.status, b.status) }}</td>
+<td>{{ b.total_price }} ₽</td>
+<td class="row-actions">
+<a href="{{ url_for('web.bookings_edit', booking_id=b.id) }}">Изменить</a>
+<form method="post" action="{{ url_for('web.bookings_delete', booking_id=b.id) }}" data-confirm="Удалить бронирование?">
+<button type="submit" class="danger">Удалить</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>Бронирования не найдены.</p>
+{% endif %}
+{% endblock %}
